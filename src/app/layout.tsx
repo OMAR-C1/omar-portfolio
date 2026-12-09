@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
+const siteUrl = "https://omar-portfolio-seven-zeta.vercel.app";
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -13,8 +15,45 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}/#person`,
+      name: "Omar CM",
+      url: siteUrl,
+      jobTitle: "Estudiante de Ingeniería en Desarrollo de Software",
+      description:
+        "Estudiante de Ingeniería en Desarrollo de Software enfocado en desarrollo Full-Stack, tecnologías web e inteligencia artificial.",
+      knowsAbout: [
+        "Desarrollo web",
+        "Desarrollo Full-Stack",
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Python",
+        "Inteligencia artificial",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: "Omar CM Portfolio",
+      description:
+        "Portafolio profesional de Omar CM, estudiante de Ingeniería en Desarrollo de Software.",
+      inLanguage: "es-MX",
+      author: {
+        "@id": `${siteUrl}/#person`,
+      },
+    },
+  ],
+};
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://omar-portfolio-seven-zeta.vercel.app"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Omar CM | Software Developer",
     template: "%s | Omar CM",
@@ -69,7 +108,15 @@ export default function RootLayout({
 }>): import("react").JSX.Element {
   return (
     <html lang="es" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body>{children}</body>
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData),
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }
