@@ -84,6 +84,10 @@ export const metadata: Metadata = {
     follow: true,
   },
 
+  verification: {
+  google: "sKz6i4h8pv_Rlxabw1_LHBkESWl9Gk_uRNQlvREiBvU",
+},
+
   openGraph: {
     type: "website",
     locale: "es_MX",
