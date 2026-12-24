@@ -1,77 +1,159 @@
-
-const projects = [
-  {
-    number: "01",
-    category: "EMBEDDED SYSTEMS · ACADEMIC PROJECT",
-    title: "Smart Glove",
-    description:
-      "Prototipo basado en ESP32 y el sensor MPU6050 para obtener datos de movimiento mediante acelerómetro y giroscopio. Proyecto enfocado en la integración de hardware y software.",
-    technologies: ["ESP32", "C++", "MPU6050", "Arduino IDE"],
-    status: "En desarrollo",
-  },
-  {
-    number: "02",
-    category: "SOFTWARE · CAD · ENGINEERING",
-    title: "Proyecto geométrico SCT",
-    description:
-      "Herramienta desarrollada en Python para procesar puntos topográficos, generar una triangulación TIN y producir un archivo DXF con información geométrica del proyecto.",
-    technologies: ["Python", "NumPy", "SciPy", "Shapely", "ezdxf"],
-    status: "Prototipo funcional",
-  },
-  {
-    number: "03",
-    category: "WEB DEVELOPMENT · ACADEMIC PROJECT",
-    title: "Sistema QR para separación de residuos",
-    description:
-      "Propuesta de solución digital para facilitar la identificación y clasificación de residuos dentro de las instalaciones universitarias mediante códigos QR.",
-    technologies: ["Desarrollo web", "Códigos QR", "Diseño de software"],
-    status: "Proyecto académico",
-  },
-];
+import Reveal from "@/components/ui/Reveal";
+import { PROJECTS } from "@/data/content";
 
 export default function Projects() {
+  const featuredProject = PROJECTS.find((project) => project.featured);
+  const secondaryProjects = PROJECTS.filter((project) => !project.featured);
+
   return (
-    <section id="proyectos" className="projects section-container">
-      <div className="section-heading">
-        <span className="section-label">03 / PROYECTOS</span>
-
-        <h2>
-          Ideas convertidas
-          <span> en soluciones.</span>
-        </h2>
-
-        <p className="projects-intro">
-          Algunos de los proyectos académicos y personales en los que
-          he aplicado mis conocimientos de programación, desarrollo
-          de software e integración tecnológica.
-        </p>
-      </div>
-
-      <div className="projects-grid">
-        {projects.map((project) => (
-          <article className="project-card" key={project.number}>
-            <div className="project-top">
-              <span className="project-number">{project.number}</span>
-              <span className="project-status">{project.status}</span>
-            </div>
-
-            <span className="project-category">
-              {project.category}
-            </span>
-
-            <h3>{project.title}</h3>
-
-            <p className="project-description">
-              {project.description}
+    <section id="proyectos" className="section-block">
+      <div className="container-editorial">
+        <Reveal>
+          <div className="section-header">
+            <span className="eyebrow">02 / Proyectos y prototipos</span>
+            <h2 className="section-title">
+              Trabajo real y demostraciones{" "}
+              <span>presentadas con transparencia.</span>
+            </h2>
+            <p className="section-intro">
+              Aquí reúno un proyecto web comercial de demostración junto con
+              proyectos académicos y prototipos donde aplico desarrollo web,
+              automatización y lógica de ingeniería.
             </p>
+          </div>
+        </Reveal>
 
-            <div className="project-technologies">
-              {project.technologies.map((technology) => (
-                <span key={technology}>{technology}</span>
-              ))}
-            </div>
-          </article>
-        ))}
+        {featuredProject && (
+          <Reveal>
+            <article className="project-featured">
+              <div className="project-featured-main">
+                <div className="project-meta-row">
+                  <span className="project-number">
+                    {featuredProject.number} · DESTACADO
+                  </span>
+                  <span className="project-status">
+                    {featuredProject.status}
+                  </span>
+                </div>
+
+                <span className="project-category">
+                  {featuredProject.category}
+                </span>
+
+                <h3>{featuredProject.title}</h3>
+
+                <p className="project-summary">{featuredProject.summary}</p>
+
+                <ul
+                  className="project-tags"
+                  aria-label={`Tecnologías de ${featuredProject.title}`}
+                >
+                  {featuredProject.technologies.map((tech) => (
+                    <li key={tech}>{tech}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="project-featured-side">
+                <div>
+                  <h4 className="project-approach-label">Enfoque del proyecto</h4>
+                  <p className="project-approach">{featuredProject.approach}</p>
+                </div>
+
+                {featuredProject.honestyNote && (
+                  <p className="project-note">{featuredProject.honestyNote}</p>
+                )}
+
+                <div className="project-links">
+                  {featuredProject.demoUrl && (
+                    <a
+                      href={featuredProject.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-primary btn-compact"
+                    >
+                      Ver demostración <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+
+                  {featuredProject.repoUrl && (
+                    <a
+                      href={featuredProject.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-cta"
+                    >
+                      <span>Ver repositorio en GitHub</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
+          </Reveal>
+        )}
+
+        <div className="projects-secondary-grid">
+          {secondaryProjects.map((project) => (
+            <Reveal key={project.slug}>
+              <article className="project-item-card">
+                <div className="project-meta-row">
+                  <span className="project-number">{project.number}</span>
+                  <span className="project-status">{project.status}</span>
+                </div>
+
+                <span className="project-category">{project.category}</span>
+
+                <h3>{project.title}</h3>
+
+                <p className="project-summary">{project.summary}</p>
+
+                <div className="project-item-footer">
+                  <ul
+                    className="project-tags"
+                    aria-label={`Tecnologías de ${project.title}`}
+                  >
+                    {project.technologies.map((tech) => (
+                      <li key={tech}>{tech}</li>
+                    ))}
+                  </ul>
+
+                  {(project.demoUrl || project.repoUrl) && (
+                    <div className="project-links">
+                      {project.demoUrl && (
+                        <a
+                          href={project.demoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-cta"
+                        >
+                          <span>Demo</span>
+                          <span aria-hidden="true">↗</span>
+                        </a>
+                      )}
+                      {project.repoUrl && (
+                        <a
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-cta"
+                        >
+                          <span>Repositorio</span>
+                          <span aria-hidden="true">↗</span>
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+
+        <p className="projects-disclaimer">
+          Ninguno de estos proyectos se presenta como un contrato comercial
+          cerrado ni como caso con métricas de clientes ficticias.
+        </p>
       </div>
     </section>
   );

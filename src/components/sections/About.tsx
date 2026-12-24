@@ -1,56 +1,65 @@
+import Reveal from "@/components/ui/Reveal";
+import { ABOUT_FACTS, STACK_GROUPS } from "@/data/content";
+import { SITE } from "@/lib/site";
 
 export default function About() {
   return (
-    <section id="sobre-mi" className="about section-container">
-      <div className="section-heading">
-        <span className="section-label">01 / SOBRE MÍ</span>
-        <h2>
-          Desarrollo con curiosidad,
-          <span> construyo con propósito.</span>
-        </h2>
-      </div>
+    <section id="sobre-mi" className="section-block">
+      <div className="container-editorial">
+        <Reveal>
+          <div className="section-header">
+            <span className="eyebrow">04 / Sobre mí</span>
+            <h2 className="section-title">
+              Trabajo directo, código limpio{" "}
+              <span>y enfoque en resolver necesidades reales.</span>
+            </h2>
+          </div>
+        </Reveal>
 
-      <div className="about-content">
-        <div className="about-description">
-          <p>
-            Soy estudiante de Ingeniería en Desarrollo de Software,
-            interesado en construir soluciones tecnológicas que
-            resuelvan problemas reales.
-          </p>
+        <div className="about-grid">
+          <Reveal className="about-prose">
+            <p>
+              Soy {SITE.person}, estudiante de Ingeniería en Desarrollo de
+              Software y desarrollador web radicado en {SITE.location}.
+            </p>
+            <p>
+              Me enfoco en construir sitios web bien estructurados, fáciles de
+              leer en celular y sin adornos innecesarios. Prefiero explicar cada
+              decisión en lenguaje claro para que sepas exactamente qué estás
+              obteniendo y cómo aprovecharlo en tu negocio.
+            </p>
+            <p>
+              Al trabajar conmigo hablas directamente con quien diseña y
+              programa tu página, desde la primera consulta por WhatsApp hasta
+              su publicación.
+            </p>
+          </Reveal>
 
-          <p>
-            Actualmente estoy fortaleciendo mis conocimientos en
-            desarrollo web, programación y herramientas de inteligencia
-            artificial. Me interesa comprender cómo funciona cada
-            tecnología y cómo integrarla en proyectos útiles.
-          </p>
-
-          <p>
-            Mi objetivo es desarrollarme como ingeniero de software,
-            construir aplicaciones completas y especializarme
-            progresivamente en inteligencia artificial.
-          </p>
+          <Reveal>
+            <dl className="about-facts">
+              {ABOUT_FACTS.map((fact) => (
+                <div key={fact.label} className="about-fact-row">
+                  <dt className="about-fact-label">{fact.label}</dt>
+                  <dd className="about-fact-value">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
         </div>
 
-        <div className="about-details">
-          <article className="about-card">
-            <span>01</span>
-            <h3>Formación</h3>
-            <p>Ingeniería en Desarrollo de Software</p>
-          </article>
-
-          <article className="about-card">
-            <span>02</span>
-            <h3>Enfoque</h3>
-            <p>Full-Stack Development & Artificial Intelligence</p>
-          </article>
-
-          <article className="about-card">
-            <span>03</span>
-            <h3>Objetivo</h3>
-            <p>Crear software funcional, escalable y bien diseñado.</p>
-          </article>
-        </div>
+        <Reveal>
+          <div
+            className="stack-compact"
+            aria-label="Tecnologías y herramientas"
+          >
+            {STACK_GROUPS.map((group) => (
+              <div key={group.label} className="stack-group">
+                <h3>{group.label}</h3>
+                <p>{group.items.join(" · ")}</p>
+              </div>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );

@@ -1,10 +1,11 @@
-
 import type { MetadataRoute } from "next";
+import { SITE, SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: "https://omar-portfolio-seven-zeta.vercel.app",
+      url: SITE_URL,
+      lastModified: SITE.lastUpdated,
       changeFrequency: "monthly",
       priority: 1,
     },

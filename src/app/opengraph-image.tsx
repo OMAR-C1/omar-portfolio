@@ -1,7 +1,7 @@
-
 import { ImageResponse } from "next/og";
+import { SITE, SITE_URL } from "@/lib/site";
 
-export const alt = "Omar CM | Software Developer";
+export const alt = `${SITE.brand} — La Paz, Baja California Sur`;
 export const size = {
   width: 1200,
   height: 630,
@@ -10,6 +10,8 @@ export const size = {
 export const contentType = "image/png";
 
 export default function OpenGraphImage() {
+  const host = new URL(SITE_URL).host;
+
   return new ImageResponse(
     (
       <div
@@ -18,88 +20,87 @@ export default function OpenGraphImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "center",
-          padding: "90px",
-          background: "#090a0c",
-          color: "#e5e7eb",
+          justifyContent: "space-between",
+          padding: "76px 84px",
+          background: "#08090a",
+          color: "#f5f5f5",
           fontFamily: "sans-serif",
           position: "relative",
         }}
       >
         <div
           style={{
-            position: "absolute",
-            top: 55,
-            left: 90,
-            width: 1020,
-            height: 520,
-            border: "1px solid #41464f",
-            borderRadius: 18,
-          }}
-        />
-
-        <div
-          style={{
-            color: "#9ca3af",
-            fontSize: 24,
-            letterSpacing: 7,
-            marginBottom: 35,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            borderBottom: "1px solid #26292e",
+            paddingBottom: "28px",
           }}
         >
-          PORTFOLIO / 2026
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "14px",
+              color: "#969aa3",
+              fontSize: 20,
+              letterSpacing: 4,
+            }}
+          >
+            <div
+              style={{
+                width: 10,
+                height: 10,
+                borderRadius: 999,
+                background: "#f5f5f5",
+              }}
+            />
+            <span>LA PAZ, BCS · DESARROLLO WEB</span>
+          </div>
+          <div style={{ color: "#969aa3", fontSize: 18 }}>{host}</div>
+        </div>
+
+        <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "baseline",
+              fontSize: 78,
+              fontWeight: 600,
+              letterSpacing: -3,
+              lineHeight: 1.04,
+            }}
+          >
+            <span>{SITE.person}</span>
+            <span style={{ color: "#969aa3" }}>.</span>
+          </div>
+
+          <div
+            style={{
+              fontSize: 34,
+              color: "#c9ccd1",
+              lineHeight: 1.3,
+              maxWidth: "900px",
+            }}
+          >
+            Sitios web claros, rápidos y adaptados a celular para pequeños
+            negocios y emprendimientos.
+          </div>
         </div>
 
         <div
           style={{
             display: "flex",
             alignItems: "center",
-            fontSize: 94,
-            fontWeight: 700,
-            letterSpacing: -4,
+            justifyContent: "space-between",
+            borderTop: "1px solid #26292e",
+            paddingTop: "24px",
+            color: "#969aa3",
+            fontSize: 22,
           }}
         >
-          OMAR CM<span style={{ color: "#737b89" }}>.</span>
-        </div>
-
-        <div
-          style={{
-            width: 100,
-            height: 5,
-            background: "#9ca3af",
-            marginTop: 35,
-            marginBottom: 35,
-          }}
-        />
-
-        <div
-          style={{
-            fontSize: 35,
-            color: "#d1d5db",
-          }}
-        >
-          Software Developer
-        </div>
-
-        <div
-          style={{
-            fontSize: 25,
-            color: "#858b96",
-            marginTop: 15,
-          }}
-        >
-          Full-Stack Development & Artificial Intelligence
-        </div>
-
-        <div
-          style={{
-            position: "absolute",
-            bottom: 65,
-            right: 95,
-            fontSize: 19,
-            color: "#6b7280",
-          }}
-        >
-          omar-portfolio-seven-zeta.vercel.app
+          <span>WhatsApp · {SITE.whatsappDisplay}</span>
+          <span>{SITE.location}</span>
         </div>
       </div>
     ),
